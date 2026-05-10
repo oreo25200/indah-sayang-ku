@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowers for Indah</title>
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    
+    <!-- Load all styles -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/flower2.css">
+    <link rel="stylesheet" href="css/flower3.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #05010a;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .page-section {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Override some conflicting styles */
+        #section-intro.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #section-flower1.active {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        #section-flower2.active, #section-flower3.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .night {
+            z-index: -1;
+        }
+
+        #particles-container {
+            z-index: 0;
+        }
+
+        /* Premium Unified Button Style */
+        .btn-premium {
+            padding: 12px 35px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            outline: none;
+        }
+
+        .btn-premium:hover {
+            background: rgba(255, 107, 149, 0.2);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 149, 0.4);
+            border-color: rgba(255, 107, 149, 0.6);
+        }
+
+        .btn-premium:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .button-container {
+            position: fixed;
+            bottom: 8vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            animation: fadeInBtn 2s ease forwards;
+            animation-delay: 5s;
+        }
+
+        @keyframes fadeInBtn {
+            to { opacity: 1; }
+        }
+
+        /* Ensure other containers match */
+        .fb-button-container, .fn-button-container {
+            position: fixed;
+            bottom: 8vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .loaded .fb-button-container, .loaded .fn-button-container {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" src="music/ssstik.io_1778419469737.mp3" loop preload="auto"></audio>
+    <div class="night"></div>
+    <div id="particles-container"></div>
+
+    <!-- Section 1: Intro -->
+    <section id="section-intro" class="page-section active">
+        <h1 class="title"></h1>
+        <div style="position: absolute; top: 60vh; width: 100%; display: flex; justify-content: center;">
+            <button onclick="startJourney()" class="btn" style="border: none; background: transparent; cursor: pointer;">
+                <svg height="24" width="24" fill="#FFFFFF" viewBox="0 0 24 24" class="sparkle">
+                    <path d="M10,21.236,6.755,14.745.264,11.5,6.755,8.255,10,1.764l3.245,6.491L19.736,11.5l-6.491,3.245ZM18,21l1.5,3L21,21l3-1.5L21,18l-1.5-3L18,18l-3,1.5ZM19.333,4.667,20.5,7l1.167-2.333L24,3.5,21.667,2.333,20.5,0,19.333,2.333,17,3.5Z"></path>
+                </svg>
+                <span class="text" id="btn_text">Open</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 2: Flower 1 -->
+    <section id="section-flower1" class="page-section">
+        <div class="flowers">
+            <div class="flower flower--1">
+                <div class="flower__leafs flower__leafs--1">
+                    <div class="flower__leaf flower__leaf--1"></div><div class="flower__leaf flower__leaf--2"></div>
+                    <div class="flower__leaf flower__leaf--3"></div><div class="flower__leaf flower__leaf--4"></div>
+                    <div class="flower__white-circle"></div>
+                    <div class="flower__light flower__light--1"></div><div class="flower__light flower__light--2"></div>
+                    <div class="flower__light flower__light--3"></div><div class="flower__light flower__light--4"></div>
+                    <div class="flower__light flower__light--5"></div><div class="flower__light flower__light--6"></div>
+                    <div class="flower__light flower__light--7"></div><div class="flower__light flower__light--8"></div>
+                </div>
+                <div class="flower__line">
+                    <div class="flower__line__leaf flower__line__leaf--1"></div><div class="flower__line__leaf flower__line__leaf--2"></div>
+                    <div class="flower__line__leaf flower__line__leaf--3"></div><div class="flower__line__leaf flower__line__leaf--4"></div>
+                    <div class="flower__line__leaf flower__line__leaf--5"></div><div class="flower__line__leaf flower__line__leaf--6"></div>
+                </div>
+            </div>
+            <div class="flower flower--2">
+                <div class="flower__leafs flower__leafs--2">
+                    <div class="flower__leaf flower__leaf--1"></div><div class="flower__leaf flower__leaf--2"></div>
+                    <div class="flower__leaf flower__leaf--3"></div><div class="flower__leaf flower__leaf--4"></div>
+                    <div class="flower__white-circle"></div>
+                    <div class="flower__light flower__light--1"></div><div class="flower__light flower__light--2"></div>
+                    <div class="flower__light flower__light--3"></div><div class="flower__light flower__light--4"></div>
+                    <div class="flower__light flower__light--5"></div><div class="flower__light flower__light--6"></div>
+                    <div class="flower__light flower__light--7"></div><div class="flower__light flower__light--8"></div>
+                </div>
+                <div class="flower__line">
+                    <div class="flower__line__leaf flower__line__leaf--1"></div><div class="flower__line__leaf flower__line__leaf--2"></div>
+                    <div class="flower__line__leaf flower__line__leaf--3"></div><div class="flower__line__leaf flower__line__leaf--4"></div>
+                </div>
+            </div>
+            <div class="flower flower--3">
+                <div class="flower__leafs flower__leafs--3">
+                    <div class="flower__leaf flower__leaf--1"></div><div class="flower__leaf flower__leaf--2"></div>
+                    <div class="flower__leaf flower__leaf--3"></div><div class="flower__leaf flower__leaf--4"></div>
+                    <div class="flower__white-circle"></div>
+                    <div class="flower__light flower__light--1"></div><div class="flower__light flower__light--2"></div>
+                    <div class="flower__light flower__light--3"></div><div class="flower__light flower__light--4"></div>
+                    <div class="flower__light flower__light--5"></div><div class="flower__light flower__light--6"></div>
+                    <div class="flower__light flower__light--7"></div><div class="flower__light flower__light--8"></div>
+                </div>
+                <div class="flower__line">
+                    <div class="flower__line__leaf flower__line__leaf--1"></div><div class="flower__line__leaf flower__line__leaf--2"></div>
+                    <div class="flower__line__leaf flower__line__leaf--3"></div><div class="flower__line__leaf flower__line__leaf--4"></div>
+                </div>
+            </div>
+
+            <!-- Additional background elements -->
+            <div class="grow-ans" style="--d:1.2s">
+                <div class="flower__g-long">
+                    <div class="flower__g-long__top"></div>
+                    <div class="flower__g-long__bottom"></div>
+                </div>
+            </div>
+            <div class="growing-grass">
+                <div class="flower__grass flower__grass--1">
+                    <div class="flower__grass--top"></div><div class="flower__grass--bottom"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                    <div class="flower__grass__overlay"></div>
+                </div>
+            </div>
+            <div class="growing-grass">
+                <div class="flower__grass flower__grass--2">
+                    <div class="flower__grass--top"></div><div class="flower__grass--bottom"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--1"></div><div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--3"></div><div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--5"></div><div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                    <div class="flower__grass__leaf flower__grass__leaf--7"></div><div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                    <div class="flower__grass__overlay"></div>
+                </div>
+            </div>
+            <div class="grow-ans" style="--d:2.4s"><div class="flower__g-right flower__g-right--1"><div class="leaf"></div></div></div>
+            <div class="grow-ans" style="--d:2.8s"><div class="flower__g-right flower__g-right--2"><div class="leaf"></div></div></div>
+            <div class="grow-ans" style="--d:2.8s">
+                <div class="flower__g-front">
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div>
+                    <div class="flower__g-front__line"></div>
+                </div>
+            </div>
+            <div class="grow-ans" style="--d:3.2s">
+                <div class="flower__g-fr">
+                    <div class="leaf"></div>
+                    <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+                    <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+                    <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+                    <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div><div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+                </div>
+            </div>
+        </div>
+        <div class="button-container">
+            <button class="btn-premium" onclick="showPage('section-flower2')">Next Flower</button>
+        </div>
+    </section>
+
+    <!-- Section 3: Flower 2 (Bouquet) -->
+    <section id="section-flower2" class="page-section">
+        <div class="fb-container">
+            <div class="fb-flower-container">
+                <div class="fb-flower">
+                    <div class="fb-wrapper">
+                        <div class="fb-line"></div>
+                        <div class="fb-f">
+                            <div class="fb-leaf fb-leaf--1"></div><div class="fb-leaf fb-leaf--2"></div>
+                            <div class="fb-leaf fb-leaf--3"></div><div class="fb-leaf fb-leaf--4"></div>
+                            <div class="fb-leaf fb-leaf--5"></div><div class="fb-leaf fb-leaf--6"></div>
+                            <div class="fb-leaf fb-leaf--7"></div><div class="fb-leaf fb-leaf--8"></div>
+                            <div class="fb-leaf fb-leaf--9"></div><div class="fb-leaf fb-leaf--10"></div>
+                            <div class="fb-leaf fb-leaf--11"></div><div class="fb-leaf fb-leaf--12"></div>
+                        </div>
+                    </div>
+                    <div class="fb-wrapper fb-wrapper--2">
+                        <div class="fb-line"></div>
+                        <div class="fb-f">
+                            <div class="fb-leaf fb-leaf--1"></div><div class="fb-leaf fb-leaf--2"></div>
+                            <div class="fb-leaf fb-leaf--3"></div><div class="fb-leaf fb-leaf--4"></div>
+                            <div class="fb-leaf fb-leaf--5"></div><div class="fb-leaf fb-leaf--6"></div>
+                            <div class="fb-leaf fb-leaf--7"></div><div class="fb-leaf fb-leaf--8"></div>
+                            <div class="fb-leaf fb-leaf--9"></div><div class="fb-leaf fb-leaf--10"></div>
+                            <div class="fb-leaf fb-leaf--11"></div><div class="fb-leaf fb-leaf--12"></div>
+                        </div>
+                    </div>
+                    <div class="fb-wrapper fb-wrapper--3">
+                        <div class="fb-line"></div>
+                        <div class="fb-f">
+                            <div class="fb-leaf fb-leaf--1"></div><div class="fb-leaf fb-leaf--2"></div>
+                            <div class="fb-leaf fb-leaf--3"></div><div class="fb-leaf fb-leaf--4"></div>
+                            <div class="fb-leaf fb-leaf--5"></div><div class="fb-leaf fb-leaf--6"></div>
+                            <div class="fb-leaf fb-leaf--7"></div><div class="fb-leaf fb-leaf--8"></div>
+                            <div class="fb-leaf fb-leaf--9"></div><div class="fb-leaf fb-leaf--10"></div>
+                            <div class="fb-leaf fb-leaf--11"></div><div class="fb-leaf fb-leaf--12"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="fb-message">
+                <h2>Untuk Indah</h2>
+                <p>Bunga mungkin bisa layu, tapi perasaanku padamu akan selalu sama.</p>
+                <p style="font-size: 0.9rem; margin-top: 15px; opacity: 0.9; color: #ffb3c6; line-height: 1.6;">
+                    Aku tidak akan pernah bersikap berbeda,<br>
+                    karena bagiku, kamu adalah satu-satunya alasan<br>
+                    mengapa aku ingin selalu tetap sama.
+                </p>
+            </div>
+            <div class="fb-button-container">
+                <button class="btn-premium" onclick="showPage('section-flower3')">Lanjut</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Finale -->
+    <section id="section-flower3" class="page-section">
+        <div class="fn-container">
+            <div class="fn-heart-container">
+                <div class="fn-heart"></div>
+            </div>
+            <div class="fn-message">
+                <h2>Indah...</h2>
+                <p>Apapun yang terjadi, aku akan selalu ada di sini untukmu.</p>
+                <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.5;">Forever & Always.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+    <script>
+        const audio = document.getElementById('bgMusic');
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'section-flower2' || pageId === 'section-flower3') {
+                document.body.classList.add('loaded');
+            } else {
+                document.body.classList.remove('loaded');
+            }
+        }
+
+        function startJourney() {
+            document.getElementById("btn_text").innerText = "Loading...";
+            audio.play().then(() => {
+                setTimeout(() => {
+                    showPage('section-flower1');
+                    createParticles();
+                }, 1000);
+            }).catch(e => {
+                showPage('section-flower1');
+                createParticles();
+            });
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            container.innerHTML = '';
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 3 + 1 + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/flower2.css">
+    <title>Beautiful Flower for Indah</title>
+</head>
+<body>
+    <div class="night"></div>
+    
+    <div class="container">
+        <div class="flower-container">
+            <div class="flower">
+                <div class="f-wrapper">
+                    <div class="flower__line"></div>
+                    <div class="f">
+                        <div class="flower__leaf flower__leaf--1"></div>
+                        <div class="flower__leaf flower__leaf--2"></div>
+                        <div class="flower__leaf flower__leaf--3"></div>
+                        <div class="flower__leaf flower__leaf--4"></div>
+                        <div class="flower__leaf flower__leaf--5"></div>
+                        <div class="flower__leaf flower__leaf--6"></div>
+                        <div class="flower__leaf flower__leaf--7"></div>
+                        <div class="flower__leaf flower__leaf--8"></div>
+                    </div>
+                </div>
+
+                <div class="f-wrapper f-wrapper--2">
+                    <div class="flower__line"></div>
+                    <div class="f">
+                        <div class="flower__leaf flower__leaf--1"></div>
+                        <div class="flower__leaf flower__leaf--2"></div>
+                        <div class="flower__leaf flower__leaf--3"></div>
+                        <div class="flower__leaf flower__leaf--4"></div>
+                        <div class="flower__leaf flower__leaf--5"></div>
+                        <div class="flower__leaf flower__leaf--6"></div>
+                        <div class="flower__leaf flower__leaf--7"></div>
+                        <div class="flower__leaf flower__leaf--8"></div>
+                    </div>
+                </div>
+
+                <div class="f-wrapper f-wrapper--3">
+                    <div class="flower__line"></div>
+                    <div class="f">
+                        <div class="flower__leaf flower__leaf--1"></div>
+                        <div class="flower__leaf flower__leaf--2"></div>
+                        <div class="flower__leaf flower__leaf--3"></div>
+                        <div class="flower__leaf flower__leaf--4"></div>
+                        <div class="flower__leaf flower__leaf--5"></div>
+                        <div class="flower__leaf flower__leaf--6"></div>
+                        <div class="flower__leaf flower__leaf--7"></div>
+                        <div class="flower__leaf flower__leaf--8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message">
+            <h2>Untuk Indah</h2>
+            <p>Bunga mungkin bisa layu, tapi perasaanku padamu akan selalu sama.</p>
+            <p style="font-size: 0.9rem; margin-top: 15px; opacity: 0.9; color: #ffb3c6; line-height: 1.6;">
+                Aku tidak akan pernah bersikap berbeda,<br>
+                karena bagiku, kamu adalah satu-satunya alasan<br>
+                mengapa aku ingin selalu tetap sama.
+            </p>
+        </div>
+
+        <!-- Background Particles -->
+        <div id="particles-container"></div>
+
+        <div class="button-container">
+            <button class="back-btn" onclick="window.location.href='flower3.html'">Lanjut</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="music/ssstik.io_1778419469737.mp3" loop></audio>
+    <script>
+        window.onload = () => {
+            setTimeout(() => {
+                document.body.classList.add("loaded");
+                createParticles();
+            }, 500);
+
+            var audio = document.getElementById("bgMusic");
+            if (localStorage.getItem("musicPlaying") === "true") {
+                var savedTime = localStorage.getItem("musicTime");
+                if (savedTime) audio.currentTime = parseFloat(savedTime);
+                audio.play().catch(e => console.log("Blocked"));
+            }
+
+            setInterval(function() {
+                if (!audio.paused) {
+                    localStorage.setItem("musicTime", audio.currentTime);
+                }
+            }, 1000);
+        };
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 3 + 1 + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>

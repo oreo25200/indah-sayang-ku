@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/flower3.css">
+    <title>Always for Indah</title>
+</head>
+<body>
+    <div class="night"></div>
+    <div id="particles-container"></div>
+    
+    <div class="container">
+        <div class="heart-container">
+            <div class="heart"></div>
+        </div>
+
+        <div class="message">
+            <h2>Indah...</h2>
+            <p>Apapun yang terjadi, aku akan selalu ada di sini untukmu.</p>
+            <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.5;">Forever & Always.</p>
+        </div>
+
+        <div class="button-container">
+            <button class="home-btn" onclick="window.location.href='index.html'">Ulangi Kebahagiaan</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="music/ssstik.io_1778419469737.mp3" loop></audio>
+    <script>
+        window.onload = () => {
+            setTimeout(() => {
+                document.body.classList.add("loaded");
+                createParticles();
+            }, 500);
+
+            var audio = document.getElementById("bgMusic");
+            if (localStorage.getItem("musicPlaying") === "true") {
+                var savedTime = localStorage.getItem("musicTime");
+                if (savedTime) audio.currentTime = parseFloat(savedTime);
+                audio.play().catch(e => console.log("Blocked"));
+            }
+
+            setInterval(function() {
+                if (!audio.paused) {
+                    localStorage.setItem("musicTime", audio.currentTime);
+                }
+            }, 1000);
+        };
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 60;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 1 + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>

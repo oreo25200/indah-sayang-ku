@@ -1,0 +1,119 @@
+:root {
+    --bg-color: #05010a;
+    --heart-color: #ff3366;
+    --glow-color: rgba(255, 51, 102, 0.6);
+}
+
+.fn-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.fn-heart-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    animation: heartbeat 1.5s infinite ease-in-out;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.loaded .fn-heart-container {
+    opacity: 1;
+}
+
+.fn-heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+}
+
+.fn-heart::before,
+.fn-heart::after {
+    content: "";
+    position: absolute;
+    left: 50px;
+    top: 0;
+    width: 50px;
+    height: 80px;
+    background: var(--heart-color);
+    border-radius: 50px 50px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+    box-shadow: 0 0 40px var(--glow-color);
+}
+
+.fn-heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+.fn-message {
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 2.5s ease;
+    transition-delay: 1s;
+}
+
+.loaded .fn-message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fn-message h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--heart-color);
+    text-shadow: 0 0 20px var(--glow-color);
+}
+
+.fn-message p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+.fn-button-container {
+    position: relative;
+    margin-top: 50px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    transition-delay: 4s;
+}
+
+.loaded .fn-button-container {
+    opacity: 1;
+}
+
+.fn-home-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 1px solid var(--heart-color);
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.fn-home-btn:hover {
+    background: var(--heart-color);
+    box-shadow: 0 0 20px var(--glow-color);
+}
